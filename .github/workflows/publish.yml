@@ -31,11 +31,3 @@ jobs:
           publish: pnpm run changeset:publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  linearb:
-    needs: [release]
-    if: ${{ needs.release.outputs.published == 'true' }}
-    uses: workleap/wl-reusable-workflows/.github/workflows/linearb-deployment.yml@main
-    with:
-      environment: 'release'
-    secrets: inherit
